@@ -1,0 +1,36 @@
+{
+  "id": "colorbox-open-hupu-app",
+  "name": "打开虎扑 App",
+  "description": "在站外（非虎扑 App）环境下弹出引导弹窗，点击确认后直接唤起或下载虎扑 App；主动调用后自动取消每分钟定时弹窗。",
+  "category": "设备与分享",
+  "categories": [
+    "设备与分享"
+  ],
+  "icon": "smartphone",
+  "details": {
+    "capabilities": [
+      "提供 ColorboxAI.isInHupuApp() 同步判断当前是否在虎扑 App 内/外。",
+      "在站外（非虎扑 App）环境下弹出引导弹窗，点击确认后直接唤起或下载虎扑 App。",
+      "业务代码主动接入后会自动取消 SDK 默认的每分钟站外定时弹窗。"
+    ],
+    "scenarios": [
+      "站外试玩游戏引导回流、关卡或对局结束引导打开/下载虎扑 App、站外拉新活动、按站内外环境控制按钮显隐。"
+    ],
+    "usageTips": [
+      "需按站内外环境控制 UI 显隐时调用 ColorboxAI.isInHupuApp()；直接调用 ColorboxAI.openHupuApp() 在虎扑 App 内会静默忽略（不弹窗、不跳转）。",
+      "若使用动态属性拼接调用，请在初始化时调用 ColorboxAI.configure({ autoOpenHupuApp: false })。"
+    ]
+  },
+  "content": "---\nname: openHupuApp\ndescription: 在非虎扑 App（站外）环境下弹出引导弹窗，点击确认后直接唤起或下载虎扑 App 打开当前页面。在虎扑 App 内调用时 SDK 会静默忽略，不弹窗也不跳转。当业务代码主动使用了 window.ColorboxAI.openHupuApp()，SDK 的每分钟站外自动弹窗定时任务会被取消。\n---\n\n# Usage\n\n- JS Path: `window.ColorboxAI.openHupuApp()`\n\n# Constraints\n\n- 必须使用 window.ColorboxAI.openHupuApp() 唤起站外引导弹窗，不要自行拼装站外中转链接或强制整页跳转\n- 判断是否在虎扑 App 内/外统一调用同步方法 window.ColorboxAI.isInHupuApp()（返回 true 表示在虎扑 App 内，false 表示在虎扑 App 外），禁止自行手写 UA 正则（如 /hupu/i）判断\n- 如果页面需要按环境控制「打开虎扑 App」按钮或引导条显隐，请使用 !window.ColorboxAI.isInHupuApp() 判断仅在站外渲染；如果在游戏结算等时机直接调用 window.ColorboxAI.openHupuApp()，若当前已在虎扑 App 内，SDK 会静默忽略该调用（不弹窗、不跳转、不报错）\n- SDK 在站外移动端正式页默认每 1 分钟自动弹出一次引导弹窗；如果业务代码主动使用了 ColorboxAI.openHupuApp()，SDK 会取消每分钟自动弹窗，交由业务自行决定触发时机\n- 若业务代码通过动态属性拼接方式调用（如 ColorboxAI['open' + 'HupuApp']()），请在页面初始化时额外调用 ColorboxAI.configure({ autoOpenHupuApp: false }) 以确保自动定时被取消\n- SDK 会在弹窗曝光与点击「立即打开」时自动上报埋点（blk=BMC020, pos=T1, ext.pi=activity_<活动ID>, eid=-1, ext.label 为弹窗/按钮名称），业务侧无需重复上报\n- 必须根据返回的 code 判断是否成功，若 code 不等于 200，必须使用返回的 message 对用户进行友好提示（如 Toast 或弹窗）。\n\n# Parameters\n\n| 参数名 | 类型 | 是否必填 | 说明 |\n| --- | --- | --- | --- |\n\n# Returns\n\n- Type: `Promise<Response>`\n\n### Response Properties\n\n| 属性名 | 类型 | 是否必填 | 说明 |\n| --- | --- | --- | --- |\n| code | number | 是 | 状态码，200 表示执行完成 |\n| message | string | 是 | 调用结果说明 |\n| data | object | 否 | 执行结果详情 |\n| data.inApp | boolean | 否 | 当前是否已在虎扑 App 内 |\n| data.triggered | boolean | 否 | 是否实际触发了站外引导弹窗 |\n| data.channel | string | 否 | 执行通道：shell 或 standalone |\n\n# Examples\n\n```javascript\n// 1. 仅在虎扑 App 外渲染入口按钮，点击后唤起引导弹窗\nconst isOutsideHupu = !window.ColorboxAI.isInHupuApp();\nif (isOutsideHupu) {\n  openAppBtn.style.display = 'block';\n  openAppBtn.addEventListener('click', () => {\n    window.ColorboxAI.openHupuApp();\n  });\n}\n```\n\n```javascript\n// 2. 在游戏结算等时机直接调用；若已在虎扑 App 内打开，SDK 会静默忽略（不弹窗、不跳转）\nwindow.ColorboxAI.openHupuApp()\n```",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "content": "---\nname: openHupuApp\ndescription: 在非虎扑 App（站外）环境下弹出引导弹窗，点击确认后直接唤起或下载虎扑 App 打开当前页面。在虎扑 App 内调用时 SDK 会静默忽略，不弹窗也不跳转。当业务代码主动使用了 window.ColorboxAI.openHupuApp()，SDK 的每分钟站外自动弹窗定时任务会被取消。\n---\n\n# Usage\n\n- JS Path: `window.ColorboxAI.openHupuApp()`\n\n# Constraints\n\n- 必须使用 window.ColorboxAI.openHupuApp() 唤起站外引导弹窗，不要自行拼装站外中转链接或强制整页跳转\n- 判断是否在虎扑 App 内/外统一调用同步方法 window.ColorboxAI.isInHupuApp()（返回 true 表示在虎扑 App 内，false 表示在虎扑 App 外），禁止自行手写 UA 正则（如 /hupu/i）判断\n- 如果页面需要按环境控制「打开虎扑 App」按钮或引导条显隐，请使用 !window.ColorboxAI.isInHupuApp() 判断仅在站外渲染；如果在游戏结算等时机直接调用 window.ColorboxAI.openHupuApp()，若当前已在虎扑 App 内，SDK 会静默忽略该调用（不弹窗、不跳转、不报错）\n- SDK 在站外移动端正式页默认每 1 分钟自动弹出一次引导弹窗；如果业务代码主动使用了 ColorboxAI.openHupuApp()，SDK 会取消每分钟自动弹窗，交由业务自行决定触发时机\n- 若业务代码通过动态属性拼接方式调用（如 ColorboxAI['open' + 'HupuApp']()），请在页面初始化时额外调用 ColorboxAI.configure({ autoOpenHupuApp: false }) 以确保自动定时被取消\n- SDK 会在弹窗曝光与点击「立即打开」时自动上报埋点（blk=BMC020, pos=T1, ext.pi=activity_<活动ID>, eid=-1, ext.label 为弹窗/按钮名称），业务侧无需重复上报\n- 必须根据返回的 code 判断是否成功，若 code 不等于 200，必须使用返回的 message 对用户进行友好提示（如 Toast 或弹窗）。\n\n# Parameters\n\n| 参数名 | 类型 | 是否必填 | 说明 |\n| --- | --- | --- | --- |\n\n# Returns\n\n- Type: `Promise<Response>`\n\n### Response Properties\n\n| 属性名 | 类型 | 是否必填 | 说明 |\n| --- | --- | --- | --- |\n| code | number | 是 | 状态码，200 表示执行完成 |\n| message | string | 是 | 调用结果说明 |\n| data | object | 否 | 执行结果详情 |\n| data.inApp | boolean | 否 | 当前是否已在虎扑 App 内 |\n| data.triggered | boolean | 否 | 是否实际触发了站外引导弹窗 |\n| data.channel | string | 否 | 执行通道：shell 或 standalone |\n\n# Examples\n\n```javascript\n// 1. 仅在虎扑 App 外渲染入口按钮，点击后唤起引导弹窗\nconst isOutsideHupu = !window.ColorboxAI.isInHupuApp();\nif (isOutsideHupu) {\n  openAppBtn.style.display = 'block';\n  openAppBtn.addEventListener('click', () => {\n    window.ColorboxAI.openHupuApp();\n  });\n}\n```\n\n```javascript\n// 2. 在游戏结算等时机直接调用；若已在虎扑 App 内打开，SDK 会静默忽略（不弹窗、不跳转）\nwindow.ColorboxAI.openHupuApp()\n```"
+    }
+  ],
+  "manifest": {
+    "capability": "openHupuApp",
+    "source": "skill-package",
+    "version": 1
+  }
+}

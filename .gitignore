@@ -1,0 +1,6 @@
+credentials.json
+debug-context.json
+debug-logs.json
+.material-library/
+__pycache__/
+*.pyc

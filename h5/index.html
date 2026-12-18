@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>青冥山门 · 试玩切片</title>
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+
+<body>
+  <div id="app">
+    <section id="screen-menu" class="screen">
+      <div class="menu-bg"></div>
+      <div class="menu-panel">
+        <img class="art-title" src="assets/ui/arttext/qingming-title.png" alt="青冥山门" />
+        <p class="menu-test-label">测试入口 · 直达关卡</p>
+        <div id="menu-stage-list" class="menu-stage-list">
+          <button type="button" class="btn primary menu-stage-btn" data-stage="0">第1关 · 山门初鸣</button>
+          <button type="button" class="btn secondary menu-stage-btn" data-stage="1">第2关 · 青萝试阵</button>
+          <button type="button" class="btn secondary menu-stage-btn" data-stage="2">第3关 · 云梯妖径</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-battle" class="screen hidden">
+      <canvas id="game" width="390" height="844"></canvas>
+      <div id="hud-top" class="hud-top">
+        <button type="button" id="btn-pause" class="btn ghost small art-btn-sm">
+          <img src="assets/ui/arttext/pause.png" alt="暂停" />
+        </button>
+        <div id="hud-stage" class="plaque">
+          <div class="stage-line">
+            <span class="di-guan">
+              <img class="art-di-guan" src="assets/ui/arttext/label-di-guan.png" alt="第关" />
+              <span id="hud-stage-num" class="num">1</span>
+            </span>
+            <span class="stage-dot">·</span>
+            <img id="hud-stage-name" class="art-stage-name" src="assets/ui/arttext/stage-shanmen.png" alt="山门初鸣" />
+            <span class="stage-dot">·</span>
+            <img class="art-stage-wave" src="assets/ui/arttext/label-boci.png" alt="波次" />
+            <span id="hud-wave-num" class="num">1/3</span>
+          </div>
+        </div>
+        <div id="hud-res" class="res">
+          <img class="art-inline" src="assets/ui/arttext/label-lingshi.png" alt="灵石" />
+          <span id="hud-coin" class="num">0</span>
+        </div>
+      </div>
+      <div id="hud-gate-hp" class="gate-hp">
+        <span id="gate-hp-num" class="art-hp-num" aria-label="100/100"></span>
+      </div>
+      <button type="button" id="btn-skill" class="btn skill hidden art-btn-skill" aria-label="青冥护阙">
+        <img src="assets/ui/skill-icon-qingming.png" alt="青冥护阙" />
+        <span class="skill-ring"></span>
+      </button>
+    </section>
+
+    <div id="modal-upgrade" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card wood">
+        <img class="art-modal-title" src="assets/ui/arttext/choose-upgrade.png" alt="选择一项升级" />
+        <div id="upgrade-choices" class="choices"></div>
+        <button type="button" id="btn-reroll" class="btn secondary art-btn">
+          <img src="assets/ui/arttext/ad-reroll.png" alt="观看广告免费刷新" />
+        </button>
+      </div>
+    </div>
+
+    <div id="modal-pause" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card narrow wood">
+        <img class="art-modal-title sm" src="assets/ui/arttext/pause.png" alt="暂停" />
+        <button type="button" id="btn-resume" class="btn primary art-btn">
+          <img src="assets/ui/arttext/resume.png" alt="继续" />
+        </button>
+        <button type="button" id="btn-quit" class="btn ghost art-btn">
+          <img src="assets/ui/arttext/back-menu.png" alt="回主菜单" />
+        </button>
+      </div>
+    </div>
+
+    <section id="screen-settle" class="screen hidden">
+      <div class="settle-bg"></div>
+      <div class="settle-panel">
+        <div class="settle-plaque">
+          <img id="settle-banner-img" class="settle-banner" alt="" />
+          <img id="settle-title-img" class="art-settle-title" src="assets/ui/arttext/defend-ok.png" alt="镇守成功" />
+        </div>
+        <ul id="settle-rewards" class="rewards"></ul>
+        <div class="settle-actions">
+          <button type="button" id="btn-claim" class="btn primary art-btn">
+            <img src="assets/ui/arttext/claim-reward.png" alt="领取奖励" />
+          </button>
+          <button type="button" id="btn-double" class="btn secondary art-btn">
+            <img src="assets/ui/arttext/ad-double.png" alt="看广告双倍" />
+          </button>
+          <button type="button" id="btn-next" class="btn ghost art-btn settle-next">
+            <img id="btn-next-img" src="assets/ui/arttext/next-stage.png" alt="下一关" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-story" class="screen hidden">
+      <div id="story-bg" class="story-bg"></div>
+      <button type="button" id="btn-story-skip" class="story-skip">跳过</button>
+      <div class="story-stage">
+        <img id="story-portrait" class="story-portrait hidden" alt="" />
+      </div>
+      <div id="story-panel" class="story-panel" role="button" tabindex="0">
+        <div class="story-nameplate">
+          <span id="story-name" class="story-name"></span>
+        </div>
+        <p id="story-text" class="story-text"></p>
+        <span class="story-next">▼</span>
+      </div>
+    </section>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+
+</html>
